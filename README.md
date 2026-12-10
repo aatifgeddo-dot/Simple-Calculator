@@ -1,3 +1,4 @@
+<img width="758" height="562" alt="IMG_1047" src="https://github.com/user-attachments/assets/7042ae6f-5334-46dc-b19a-0b2d80e8f656" />
 
  # 🧮 Simple Web-Based Calculator
 
