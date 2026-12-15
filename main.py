@@ -22,6 +22,68 @@ display = tk.Entry(
     relief="flat"
 )
 display.pack(fill="x", padx=15, pady=25, ipady=18)
+ibrahim adam
+	
+17:16 (0 minutes ago)
+	
+	
+to me
+import tkinter as tk
+import ast
+import operator
+import math
+import csv
+import time
+
+CSV_PATH = "data/calculator_usage.csv"
+
+root = tk.Tk()
+root.title("Modern Calculator")
+root.geometry("360x540")
+root.resizable(False, False)
+root.configure(bg="#F4F7F8")
+
+expression = tk.StringVar()
+
+display = tk.Entry(
+    root,
+    textvariable=expression,
+    font=("Arial", 25),
+    justify="right",
+    bg="white",
+    fg="#1769AA",
+    bd=0,
+    relief="flat"
+)
+display.pack(fill="x", padx=15, pady=25, ipady=18)
+
+def update_usage_stats(operation_name, duration_ms, success=True):
+    rows = []
+    with open(CSV_PATH, mode="r", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            if row["Operation"] == operation_name:
+                count = int(row["Usage_Count"]) + 1
+                old_avg = int(row["Avg_Response_ms"])
+                new_avg = round(((old_avg * (count - 1)) + duration_ms) / count)
+                row["Usage_Count"] = str(count)
+                row["Avg_Response_ms"] = str(new_avg)
+            rows.append(row)
+
+    with open(CSV_PATH, mode="w", newline="", encoding="utf-8") as file:
+        fieldnames = ["Operation", "Usage_Count", "Avg_Response_ms", "Success_Rate"]
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+def get_usage_summary():
+    with open(CSV_PATH, mode="r", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+def calculate():
+    # Your existing calculate code stays here
+
+
 
 def calculate():
     try:
