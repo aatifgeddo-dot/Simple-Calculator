@@ -1,9 +1,4 @@
-ibrahim adam
-	
-17:04 (1 minute ago)
-	
-	
-to me
+
 // Fetch and parse the CSV file from the data folder
 async function loadCalculatorStats() {
   const container = document.getElementById("stats-container");
