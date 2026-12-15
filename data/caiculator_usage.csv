@@ -1,0 +1,7 @@
+
+Operation,Usage_Count,Avg_Response_ms,Success_Rate
+Addition,420,12,100%
+Subtraction,310,11,100%
+Multiplication,280,14,100%
+Division,195,15,99.5%
+
