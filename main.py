@@ -22,12 +22,6 @@ display = tk.Entry(
     relief="flat"
 )
 display.pack(fill="x", padx=15, pady=25, ipady=18)
-ibrahim adam
-	
-17:16 (0 minutes ago)
-	
-	
-to me
 import tkinter as tk
 import ast
 import operator
